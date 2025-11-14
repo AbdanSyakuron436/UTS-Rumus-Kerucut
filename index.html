@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hitung Luas Kerucut</title>
+</head>
+
+<body>
+
+    <h2>Menghitung Luas Kerucut</h2>
+    <label>Masukkan jari-jari (r):</label><br>
+    <input type="number" id="r" step="0.01" required><br><br>
+    <label>Masukkan garis pelukis (s):</label><br>
+    <input type="number" id="s" step="0.01" required><br><br>
+
+    <button onclick="hitungKerucut()">Hitung</button>
+
+
+    <h3 id="hasil"></h3>
+
+    <script>
+
+        const pi = 3.14;
+
+        function hitungKerucut() {
+
+            let r = parseFloat(document.getElementById("r").value);
+            let s = parseFloat(document.getElementById("s").value);
+
+
+            if (isNaN(r) || isNaN(s)) {
+                document.getElementById("hasil").innerHTML = "Mohon masukkan angka yang benar!";
+                return;
+            }
+
+
+            let L = pi * r * (r + s);
+
+
+            document.getElementById("hasil").innerHTML =
+                "Luas Kerucut = <b>" + L + "</b>";
+        }
+    </script>
+
+</body>
+
+</html>
